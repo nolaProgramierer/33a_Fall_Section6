@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>React Demo</title>
+
+        <!--React-Defines components and their behavior-->
+        <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+        <!--ReactDOM-Inserts React components into the DOM-->
+        <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+        <!--Babel-Translate JSX to JS-->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/6.26.0/babel.min.js"></script>
+    </head>
+    <body>
+        <div id="app"><!--React goes here--></div>
+
+        <script type="text/babel">
+            const { useState, useEffect } = React;
+
+            function App() {
+                const [message, setMessage] = useState("");
+                const [isError, setIsError] = useState(false);
+
+                function evaluateEmail(event) {
+                // Get value from input field
+                const enteredEmail = event.target.value.trim();
+
+                // Check for email attributes
+                if (enteredEmail.trim() === '' || !enteredEmail.includes("@")) {
+                    setMessage("The entered email is invalid");
+                    setIsError(true)
+                } else {
+                    setMessage("Appears to be a valid email address");
+                    setIsError(false);
+                }
+            }
+
+                // Side effect which doesn't have anything to do with rendering the DOM
+                useEffect(() => {
+                        console.log("No need for DOM content loaded here");
+                    })
+
+                return (
+                    <div style={emailContainer}>
+                        <h1>Declarative JS Programming Example</h1>
+                        
+                        <div style={inputContainer}>
+                            <label htmlFor="emailInput">Enter email:</label>
+                            <input
+                                id="emailInput"
+                                style={inputStyle} 
+                                placeholder="Enter your email address"
+                                type="email"
+                                onBlur={evaluateEmail}
+                            />
+                        </div>
+
+                        <div>
+                            <p style={isError ? errorStyle : correctStyle}>{message}</p>
+                        </div>  
+                    </div>
+                )
+            }
+
+            
+            const root = ReactDOM.createRoot(document.querySelector("#app"));
+            root.render(<App/>)
+
+            const emailContainer = {
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                fontSize: "1.5em"
+                }
+            const inputContainer = {
+                display: "flex",
+                gap: "20px",
+                fontSize: "1.5em",
+                }
+            const inputStyle = {
+                width: "300px",
+                fontSize: ".75em"
+                }
+            const errorStyle = {
+                color: "red",
+                fontSize: "2em",
+                }
+            const correctStyle = {
+                color: "green",
+                fontSize: "2em"
+                }
+        </script>
+    </body>
+</html>
